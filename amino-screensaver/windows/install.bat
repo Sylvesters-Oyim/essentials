@@ -22,6 +22,8 @@ set "KEY=HKCU\Control Panel\Desktop"
 reg add "%KEY%" /v SCRNSAVE.EXE /t REG_SZ /d "%SCR%" /f >nul || exit /b 1
 reg add "%KEY%" /v ScreenSaveActive /t REG_SZ /d 1 /f >nul
 reg add "%KEY%" /v ScreenSaveTimeOut /t REG_SZ /d %SECONDS% /f >nul
+rem Ask for the password when it closes.
+reg add "%KEY%" /v ScreenSaverIsSecure /t REG_SZ /d 1 /f >nul
 rundll32.exe user32.dll,UpdatePerUserSystemParameters
 
 echo Installed. It appears after %MINUTES% idle minutes.

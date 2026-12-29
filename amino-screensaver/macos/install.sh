@@ -24,5 +24,9 @@ mv "$new" "$saver"
 echo "Built $saver"
 if [ $# -eq 0 ]; then
   killall legacyScreenSaver 2>/dev/null || true
+
+# Ask for the password as soon as it closes.
+defaults -currentHost write com.apple.screensaver askForPassword -int 1
+defaults -currentHost write com.apple.screensaver askForPasswordDelay -int 0
   echo 'Choose "Amino Acids" in System Settings > Screen Saver (under Other).'
 fi

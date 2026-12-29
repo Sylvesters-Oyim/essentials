@@ -29,9 +29,12 @@ slide, space pauses, `O` shows the full chart. `?start=W`, `?start=chart` and
 
 Needs GTK and WebKit (`sudo apt install python3-gi gir1.2-webkit2-4.1`). GNOME no
 longer supports screensavers, so a small background script watches the idle time.
-It stays away while a video or call is keeping the screen awake. It does not lock
-the screen, and if GNOME is set to blank the screen sooner, GNOME wins. Keep this
-folder where it is after installing.
+It stays away while a video or call is keeping the screen awake. If GNOME is set
+to blank the screen sooner, GNOME wins. Keep this folder where it is after
+installing.
+
+Closing it locks the computer, so you type your password to get back in. Add
+`--no-lock` to `--install` if you would rather it did not.
 
 **Windows 10 and 11**
 
@@ -48,6 +51,10 @@ xcode-select --install   # once, if you do not have it
 ```
 
 Then choose *Amino Acids* in System Settings > Screen Saver.
+
+On Windows and macOS the installer also turns on asking for the password when the
+screensaver closes. Both are normal settings you can turn off again: *Screen Saver
+Settings* on Windows, *Lock Screen* in System Settings on macOS.
 
 ## Where the content comes from
 
