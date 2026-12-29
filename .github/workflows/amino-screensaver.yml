@@ -1,0 +1,44 @@
+# Builds the Windows and macOS screensavers and keeps them as downloads on the run.
+name: amino-screensaver
+on:
+  push:
+    paths: ['amino-screensaver/**', '.github/workflows/amino-screensaver.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install, then run it for a few seconds
+        shell: pwsh
+        run: |
+          cmd /c amino-screensaver\windows\install.bat 5
+          if ($LASTEXITCODE) { exit 1 }
+          $scr = "$env:LOCALAPPDATA\AminoAcids\AminoAcids.scr"
+          $p = Start-Process $scr -ArgumentList '/s' -PassThru
+          Start-Sleep 10
+          if ($p.HasExited) { throw 'The screensaver closed by itself' }
+          if (-not (Get-Process msedge -ErrorAction SilentlyContinue)) { throw 'Edge did not start' }
+          Stop-Process $p
+          Start-Sleep 3
+      - uses: actions/upload-artifact@v4
+        with:
+          name: amino-acids-windows
+          path: |
+            ~/AppData/Local/AminoAcids/AminoAcids.scr
+            ~/AppData/Local/AminoAcids/app
+  macos:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          ./amino-screensaver/macos/install.sh out
+          plutil -lint "out/Amino Acids.saver/Contents/Info.plist"
+          codesign --verify --strict "out/Amino Acids.saver"
+          ditto -c -k --keepParent "out/Amino Acids.saver" amino-acids-macos.zip
+      - uses: actions/upload-artifact@v4
+        with:
+          name: amino-acids-macos
+          path: amino-acids-macos.zip

@@ -3,3 +3,4 @@
 
 # Batch files misbehave with LF endings, so keep them CRLF on every OS.
 *.bat text eol=crlf
+*.sh text eol=lf
